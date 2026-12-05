@@ -553,3 +553,49 @@ section.wrap.is-active > h2::before {
   section.wrap > h2 { position: static; }
   .js .bars:not(.is-visible) .bar i::after { transform: none !important; }
 }
+
+/* ==========================================================================
+   3D specimen stage (microbes.js). The SVG plate above is the fallback.
+   ========================================================================== */
+.plate.is-3d svg { display: none; }
+.plate.is-3d { width: min(100%, 460px); cursor: default; }
+.scope {
+  position: relative; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, #1d1934 0, #0c0a17 58%, #050409 100%);
+  box-shadow:
+    0 0 0 10px var(--surface),
+    0 0 0 11px var(--line-strong),
+    0 24px 60px -24px rgba(29, 26, 43, .55);
+  cursor: grab; touch-action: pan-y; outline: none;
+}
+.scope:active { cursor: grabbing; }
+.scope:focus-visible { box-shadow: 0 0 0 10px var(--surface), 0 0 0 13px var(--focus); }
+.scope canvas { display: block; width: 100%; height: 100%; border-radius: 50%; }
+/* eyepiece vignette and field stop */
+.scope::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, transparent 62%, rgba(5, 4, 9, .85) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
+}
+.scope-hint {
+  position: absolute; left: 50%; bottom: 9%; translate: -50% 0; z-index: 1; pointer-events: none;
+  font: 500 var(--fs-xs)/1 var(--font-display); color: rgba(236, 233, 244, .7);
+  padding: 6px 11px; border-radius: 999px; background: rgba(255, 255, 255, .07);
+  transition: opacity .4s var(--ease);
+}
+.scope-hint.gone { opacity: 0; }
+
+.specimen-nav {
+  display: grid; grid-template-columns: 40px 1fr 40px; align-items: center; gap: var(--s-3);
+  margin-top: var(--s-6) !important; font-style: normal !important; text-align: center;
+}
+.sp-text { display: grid; gap: 2px; min-height: 4.4em; align-content: start; }
+.sp-text strong { font: 600 var(--fs-base)/1.3 var(--font-display); color: var(--ink); }
+.sp-note { font: italic var(--fs-xs)/1.45 var(--font-body); color: var(--muted); }
+.sp-btn {
+  width: 40px; height: 40px; border-radius: 50%; padding: 0;
+  border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink);
+  font: 600 1.4rem/1 var(--font-display); cursor: pointer;
+}
+.sp-btn:hover { border-color: var(--violet); color: var(--violet); }
+@media (max-width: 640px) { .plate.is-3d { width: min(100%, 340px); } }

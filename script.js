@@ -392,7 +392,7 @@
     window.addEventListener("scroll", function () {
       var y = window.scrollY;
       if (brandCell) brandCell.style.transform = "rotate(" + (y * 0.5).toFixed(1) + "deg)";
-      if (plate && y < window.innerHeight * 1.2) {
+      if (plate && !plate.classList.contains("is-3d") && y < window.innerHeight * 1.2) {
         plate.style.translate = "0 " + (y * 0.18).toFixed(1) + "px";
         plate.style.rotate = (y * 0.03).toFixed(2) + "deg";
       }
@@ -453,7 +453,7 @@
         if (e.pointerType !== "mouse") return;
         tx = e.clientX; ty = e.clientY;
         cur.classList.add("on");
-        var hot = e.target.closest && e.target.closest("a, button, .chips span, .plate svg");
+        var hot = e.target.closest && e.target.closest("a, button, .chips span, .plate svg, .scope");
         cur.classList.toggle("big", !!hot);
       }, { passive: true });
       document.addEventListener("mouseleave", function () { cur.classList.remove("on"); });

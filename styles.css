@@ -461,9 +461,91 @@ section.wrap > p { max-width: 62ch; font-size: var(--fs-md); line-height: 1.8; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
   .js .bars:not(.is-visible) .bar i::after { transform: none; }
+  .js .reveal, .js h1 .ch, .js .colonies circle { opacity: 1; transform: none; translate: none; scale: none; filter: none; }
+  .microbe-field, .cursor-cell { display: none; }
 }
 
+/* ==========================================================================
+   Motion layer (driven by script.js; all of it is skipped for reduced motion)
+   ========================================================================== */
+
+/* floating microbes behind the page */
+.microbe-field { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .55; }
+body { position: relative; isolation: isolate; }
+
+/* cell-shaped cursor follower (mouse only) */
+.cursor-cell {
+  position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none;
+  width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
+  border: 1.5px solid var(--violet);
+  background: radial-gradient(circle at 40% 42%, var(--safranin) 0 16%, transparent 18%);
+  opacity: 0; transition: opacity .2s, width .25s var(--ease), height .25s var(--ease), margin .25s var(--ease), border-color .2s;
+}
+.cursor-cell.on { opacity: .8; }
+.cursor-cell.big { width: 58px; height: 58px; margin: -29px 0 0 -29px; border-color: var(--safranin); }
+
+/* name assembles letter by letter */
+.js h1 .ch { display: inline-block; opacity: 0; transform: translateY(.4em) scale(.6); filter: blur(6px);
+  transition: opacity .6s var(--ease), transform .7s cubic-bezier(.34,1.56,.64,1), filter .6s var(--ease); transition-delay: var(--i); }
+.js h1.ready .ch { opacity: 1; transform: none; filter: none; }
+h1 .word { display: inline-block; white-space: nowrap; }
+
+/* scroll reveals */
+/* uses translate/scale (not transform) so it combines with the card tilt */
+.js .reveal { opacity: 0; translate: 0 26px; scale: .98; transition: opacity .7s var(--ease), translate .8s var(--ease), scale .8s var(--ease); transition-delay: var(--d, 0s); }
+.js .reveal.is-visible { opacity: 1; translate: none; scale: none; }
+
+/* plate */
+.plate { cursor: crosshair; }
+.plate svg { transition: transform .4s var(--ease); transform-style: preserve-3d; }
+.js .drift { animation: none !important; }
+.colonies circle, .new-colony { transform-box: fill-box; transform-origin: center; }
+.js .colonies circle { transform: scale(0); transition: transform .9s cubic-bezier(.34,1.56,.64,1); transition-delay: var(--i, 0s); }
+.js .plate.grown .colonies circle { transform: scale(1); }
+.new-colony { fill: var(--iodine); fill-opacity: .55; stroke: var(--iodine); stroke-width: 1.5; animation: grow 1.4s cubic-bezier(.34,1.56,.64,1) both; }
+@keyframes grow { from { transform: scale(0); } to { transform: scale(1); } }
+.ripple { fill: none; stroke: var(--violet); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: ripple .9s var(--ease) forwards; }
+@keyframes ripple { from { transform: scale(.2); opacity: .9; } to { transform: scale(3); opacity: 0; } }
+.reticle { transform-origin: 200px 200px; }
+
+/* section cell marker wakes up on the active section */
+section.wrap > h2::before { transition: transform .6s cubic-bezier(.34,1.56,.64,1), box-shadow .6s; }
+section.wrap.is-active > h2::before {
+  transform: scale(1.25) rotate(180deg);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--violet) 14%, transparent);
+  animation: breathe 2.4s ease-in-out infinite;
+}
+@keyframes breathe { 50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--violet) 6%, transparent); } }
+
+/* tilt cards */
+.tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0)); transition: transform .35s var(--ease), box-shadow var(--dur) var(--ease); will-change: transform; }
+.tilt.hovering { --ty: -4px; transition: transform .08s linear, box-shadow var(--dur) var(--ease); box-shadow: var(--shadow-2); }
+.tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--violet) 10%, transparent), transparent 70%);
+  opacity: 0; transition: opacity .3s; }
+.tilt.hovering::after { opacity: 1; }
+.card { position: relative; }
+
+/* magnetic buttons and chips */
+.magnet { transition: translate .3s var(--ease), border-color var(--dur), background-color var(--dur); }
+.plate { transition: translate .1s linear; }
+.chips span { display: inline-block; transition: transform .25s var(--ease), background-color .2s; }
+.chips span.wobble { animation: wobble .5s var(--ease); }
+@keyframes wobble { 30% { transform: scale(1.1, .9); } 60% { transform: scale(.95, 1.05); } }
+
+/* stats bob */
+.stats strong { display: inline-block; transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
+.stats li:hover strong { transform: translateY(-4px) scale(1.06); }
+
+/* SGPA numbers */
+.bar b { transition: color .3s; }
+
+/* brand cell spins on scroll */
+.brand-cell { transition: transform .1s linear; }
+
 @media print {
+  .microbe-field, .cursor-cell { display: none !important; }
+  .js .reveal, .js h1 .ch, .js .colonies circle { opacity: 1 !important; transform: none !important; filter: none !important; }
   .nav, .progress, .skip, .cta, .lightbox, .plate { display: none !important; }
   body { background: #fff; color: #000; }
   .card { box-shadow: none; }

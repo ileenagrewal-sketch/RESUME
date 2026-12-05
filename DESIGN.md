@@ -1,22 +1,21 @@
-# Design notes
-
-Direction: quiet scientific-editorial. Navy for action, teal for data and markers, serif display type, generous whitespace. Not based on UXKIN comparisons (not connected); built from the existing brand.
-
-## Colour (light / dark)
-- bg `#f6f7f9` / `#0d131b`: page. surface `#fff` / `#151d28`: cards.
-- ink `#131c2a` / `#e8edf4`: text. muted `#566274` / `#9ba7b8`: secondary text (both pass 4.5:1).
-- accent `#1f3a5f` / `#8fb4e8`: buttons, links, active nav.
-- accent-2 `#26705f` / `#6cc4ae`: eyebrow, section numbers, bullets, SGPA bars.
-- line `#e1e5ec`, line-strong `#cdd4de`: borders and rules.
-
-## Type
-Fraunces 600 for h1/h2 and numbers, Inter 400/500/600 for the rest. Scale: .78, .875, 1, 1.125, 1.25, 1.5rem, hero clamp(2.75rem, 8vw, 4.75rem). Body 16px, line-height 1.7, text measure 62ch.
-
-## Spacing, shape, depth
-8-based scale (4 to 96px). Radius 8 / 14px, pills for buttons and tags. Two shadows: resting and hover.
-
-## Components
-Pill buttons (primary / secondary), tags, cards with hover lift, chip lists, ruled stat strip, numbered section labels (CSS counters), certificate lightbox with arrows.
-
-## Behaviour (script.js)
-Theme toggle (remembers choice), scroll progress bar, active-section nav, scroll reveal and count-up, animated SGPA bars, accessible lightbox (focus trap, arrow keys, Esc), skip link. All respect prefers-reduced-motion and degrade without JavaScript.
+Design notes
+Direction: "Gram stain". The page is a glass slide; colour comes from the two stains every microbiology student knows, crystal violet and safranin. One signature element, an animated culture plate in the hero, carries the biology; everything else stays quiet.
+Colour (light / dark)
+Dark mode is dark-field microscopy: a deep violet-black field with glowing stains.
+·	bg #f2f4ee / #12111c: page (glass). surface #fbfcf8 / #1b1a28: cards (coverslip).
+·	ink #1d1a2b / #ece9f4. muted #5c5870 / #a7a2ba.
+·	violet #4b2a7a / #b9a0ec: crystal violet. Buttons, links, active nav, cell outlines.
+·	safranin #b8325f / #f08cab: eyebrow, rod-shaped bullets, publication slide label, bacilli.
+·	iodine #b5852a / #e3b75c: used only for colonies on the plate.
+·	agar gradient #f6efd3 to #e7dcae / #2a2638 to #1a1826: plate medium only.
+Type
+Bricolage Grotesque (800 headings, 600 UI) for an organic, slightly irregular display voice. Literata serif for body at 17px, line-height 1.75, measure 62ch.
+Biology motifs, and where they appear
+·	Hero: streak plate with colonies, bacilli, a dividing cell, a diatom and a cocci chain, framed by an eyepiece reticle. The only ambient motion (slow drift, off for reduced motion).
+·	Section headings: a small stained cell (violet membrane, safranin nucleus) instead of numbers, since sections are not a sequence.
+·	List bullets: rods (bacilli). Achievement list: hollow cocci.
+·	Research outputs: cards styled as labelled microscope slides, with a frosted label strip on the left (pink for the publication).
+·	SGPA: violet-to-safranin stained bands.
+·	Favicon and brand mark: a cell.
+Behaviour (script.js)
+Theme toggle (remembers choice), scroll progress bar, active-section nav, SGPA bands fill when visible, accessible lightbox, skip link. Per-section fade-in reveals and count-up were removed to keep motion to one moment. All degrade without JavaScript.

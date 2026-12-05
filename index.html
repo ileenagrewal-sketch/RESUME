@@ -8,18 +8,18 @@
   <meta property="og:title" content="Ileena Singh Grewal | Biotechnology &amp; Bioinformatics">
   <meta property="og:description" content="Bioinformatics, structural biology and molecular parasitology. GenBank, ModelArchive and Elsevier publication.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#1f3a5f">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f3a5f'/><text x='50' y='67' font-size='56' font-family='Georgia,serif' fill='white' text-anchor='middle'>I</text></svg>">
+  <meta name="theme-color" content="#4b2a7a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23f2f4ee' stroke='%234b2a7a' stroke-width='6'/><circle cx='38' cy='42' r='12' fill='%23b8325f'/><circle cx='62' cy='60' r='9' fill='%234b2a7a'/><circle cx='60' cy='34' r='5' fill='%23b8325f' opacity='.6'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#top">Ileena Singh Grewal</a>
+    <a class="brand" href="#top"><svg class="brand-cell" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="9.5" cy="10.5" r="3.4"/></svg>Ileena Singh Grewal</a>
     <nav aria-label="Main">
       <a href="#about">About</a>
       <a href="#education">Education</a>
@@ -35,14 +35,76 @@
 <main id="top">
 
   <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">B.Tech Biotechnology &middot; DUVASU, Mathura</p>
-      <h1>Ileena Singh Grewal</h1>
-      <p class="lead">Biotechnology undergraduate working across bioinformatics, structural biology and molecular parasitology. Looking for an internship in bioinformatics, computational drug design or biotech research.</p>
-      <div class="cta">
-        <a class="btn primary" href="assets/Ileena_Singh_Grewal_Resume.pdf" target="_blank" rel="noopener">View resume (PDF)</a>
-        <a class="btn" href="#contact">Get in touch</a>
+    <div class="wrap hero-in">
+      <div class="hero-text">
+        <p class="eyebrow">B.Tech Biotechnology, DUVASU, Mathura</p>
+        <h1>Ileena Singh Grewal</h1>
+        <p class="lead">Biotechnology undergraduate working across bioinformatics, structural biology and molecular parasitology. Looking for an internship in bioinformatics, computational drug design or biotech research.</p>
+        <div class="cta">
+          <a class="btn primary" href="assets/Ileena_Singh_Grewal_Resume.pdf" target="_blank" rel="noopener">View resume (PDF)</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
       </div>
+
+      <!-- Signature: a culture plate under the microscope. Decorative only. -->
+      <figure class="plate" aria-hidden="true">
+        <svg viewBox="0 0 400 400">
+          <defs>
+            <radialGradient id="agar" cx="45%" cy="40%" r="65%">
+              <stop offset="0" class="agar-hi"/>
+              <stop offset="1" class="agar-lo"/>
+            </radialGradient>
+            <clipPath id="dish"><circle cx="200" cy="200" r="176"/></clipPath>
+          </defs>
+          <circle class="rim-outer" cx="200" cy="200" r="194"/>
+          <circle class="rim" cx="200" cy="200" r="182"/>
+          <circle cx="200" cy="200" r="176" fill="url(#agar)"/>
+          <g clip-path="url(#dish)">
+            <!-- streak lines -->
+            <path class="streak" d="M60 150 C120 110 180 120 240 95 S330 70 350 90"/>
+            <path class="streak" d="M70 250 C130 230 190 250 250 225 S320 200 345 215"/>
+            <!-- colonies along the streaks -->
+            <g class="colonies">
+              <circle cx="96" cy="132" r="9"/><circle cx="128" cy="118" r="6"/><circle cx="160" cy="116" r="11"/>
+              <circle cx="205" cy="108" r="7"/><circle cx="238" cy="96" r="13"/><circle cx="282" cy="82" r="8"/>
+              <circle cx="318" cy="78" r="5"/><circle cx="104" cy="244" r="7"/><circle cx="150" cy="238" r="12"/>
+              <circle cx="196" cy="246" r="6"/><circle cx="232" cy="232" r="9"/><circle cx="284" cy="212" r="7"/>
+            </g>
+            <!-- drifting cells -->
+            <g class="drift d1">
+              <rect class="bacillus" x="-16" y="-6" width="32" height="12" rx="6" transform="translate(120 320) rotate(-24)"/>
+              <rect class="bacillus" x="-14" y="-5" width="28" height="10" rx="5" transform="translate(152 336) rotate(12)"/>
+            </g>
+            <g class="drift d2">
+              <!-- dividing cell -->
+              <g transform="translate(300 300)">
+                <path class="membrane" d="M-30 0 C-30 -22 -4 -24 0 -10 C4 -24 30 -22 30 0 C30 22 4 24 0 10 C-4 24 -30 22 -30 0Z"/>
+                <circle class="nucleus" cx="-14" cy="0" r="7"/>
+                <circle class="nucleus" cx="14" cy="0" r="7"/>
+              </g>
+            </g>
+            <g class="drift d3">
+              <!-- diatom -->
+              <g transform="translate(280 150) rotate(-30)">
+                <ellipse class="diatom" rx="38" ry="12"/>
+                <path class="diatom-striae" d="M-28 -8v16M-18 -11v22M-8 -12v24M2 -12v24M12 -11v22M22 -9v18"/>
+              </g>
+            </g>
+            <g class="drift d1">
+              <!-- cocci chain -->
+              <g class="cocci" transform="translate(70 190)">
+                <circle cx="0" cy="0" r="5"/><circle cx="10" cy="3" r="5"/><circle cx="20" cy="4" r="5"/><circle cx="30" cy="2" r="5"/>
+              </g>
+            </g>
+          </g>
+          <!-- graticule tick marks, like an eyepiece reticle -->
+          <g class="reticle">
+            <path d="M200 30v14M200 356v14M30 200h14M356 200h14"/>
+          </g>
+        </svg>
+        <figcaption>Streak plate, as seen through the eyepiece</figcaption>
+      </figure>
+
       <ul class="stats" aria-label="Highlights">
         <li><strong>1</strong><span>GenBank submission</span></li>
         <li><strong>3</strong><span>ModelArchive protein models</span></li>
@@ -84,7 +146,7 @@
       <div class="card-head">
         <div>
           <h3>UG Research Scholar</h3>
-          <p class="muted">Bioinformatics Research Lab, DUVASU, Mathura &middot; under Dr. Nitin Wahi</p>
+          <p class="muted">Bioinformatics Research Lab, DUVASU, Mathura, under Dr. Nitin Wahi</p>
         </div>
       </div>
       <ul>
@@ -98,35 +160,35 @@
   <section id="outputs" class="wrap">
     <h2>Research outputs</h2>
     <div class="grid">
-      <article class="card">
+      <article class="card specimen">
         <span class="tag">GenBank</span>
         <h3><em>Taenia solium</em> isolate BRI-SN-25-355</h3>
         <p class="muted">Large subunit ribosomal RNA gene, partial sequence (267 bp, mitochondrial). Sanger sequencing.</p>
-        <a class="link" href="https://www.ncbi.nlm.nih.gov/nuccore/QB046936.1" target="_blank" rel="noopener">QB046936.1 on NCBI &rarr;</a>
+        <a class="link" href="https://www.ncbi.nlm.nih.gov/nuccore/QB046936.1" target="_blank" rel="noopener">QB046936.1 on NCBI</a>
       </article>
-      <article class="card">
+      <article class="card specimen">
         <span class="tag">ModelArchive</span>
         <h3>Pyruvate dehydrogenase complex (PDC)</h3>
         <p class="muted">Simulated complex built by protein-protein docking of E1, E2 and E3 subunits.</p>
-        <a class="link" href="https://doi.org/10.5452/mapc1o6" target="_blank" rel="noopener">DOI 10.5452/mapc1o6 &rarr;</a>
+        <a class="link" href="https://doi.org/10.5452/mapc1o6" target="_blank" rel="noopener">DOI 10.5452/mapc1o6</a>
       </article>
-      <article class="card">
+      <article class="card specimen">
         <span class="tag">ModelArchive</span>
         <h3>PDC E2 subunit</h3>
         <p class="muted">Homology model of dihydrolipoyl transacetylase.</p>
-        <a class="link" href="https://doi.org/10.5452/ma-3wzbo" target="_blank" rel="noopener">DOI 10.5452/ma-3wzbo &rarr;</a>
+        <a class="link" href="https://doi.org/10.5452/ma-3wzbo" target="_blank" rel="noopener">DOI 10.5452/ma-3wzbo</a>
       </article>
-      <article class="card">
+      <article class="card specimen">
         <span class="tag">ModelArchive</span>
         <h3>PDC E1 subunit</h3>
         <p class="muted">Homology model of pyruvate dehydrogenase.</p>
-        <a class="link" href="https://doi.org/10.5452/ma-kfz2y" target="_blank" rel="noopener">DOI 10.5452/ma-kfz2y &rarr;</a>
+        <a class="link" href="https://doi.org/10.5452/ma-kfz2y" target="_blank" rel="noopener">DOI 10.5452/ma-kfz2y</a>
       </article>
-      <article class="card wide">
-        <span class="tag">Publication &middot; Scopus-indexed</span>
+      <article class="card specimen wide">
+        <span class="tag pub">Publication, Scopus-indexed</span>
         <h3>Biosafety concerns and ethical aspects of synthetic biology</h3>
         <p class="muted">Kumar K., Abed M.F., Ahmad A., Hussein H.Y., Raj U., Ileena, Wahi N. (2026). Chapter 25 in <em>Biofabrication and Synthetic Biology in Medicinal Plants</em>, Elsevier.</p>
-        <a class="link" href="https://doi.org/10.1016/B978-0-443-34129-8.00010-9" target="_blank" rel="noopener">DOI 10.1016/B978-0-443-34129-8.00010-9 &rarr;</a>
+        <a class="link" href="https://doi.org/10.1016/B978-0-443-34129-8.00010-9" target="_blank" rel="noopener">DOI 10.1016/B978-0-443-34129-8.00010-9</a>
       </article>
     </div>
   </section>
@@ -173,13 +235,13 @@
         <button type="button" class="zoom" data-src="assets/cert-chemizen.jpg" data-alt="Chemizen Labs certificate of completion" aria-label="Open Chemizen Labs certificate">
           <img src="assets/cert-chemizen.jpg" alt="Chemizen Labs certificate of completion" loading="lazy">
         </button>
-        <figcaption><strong>Network Pharmacology and Computer-Aided Drug Design</strong><br><span class="muted">Chemizen Labs &middot; 2-week hands-on training &middot; 29 Oct &ndash; 11 Nov 2026</span></figcaption>
+        <figcaption><strong>Network Pharmacology and Computer-Aided Drug Design</strong><br><span class="muted">Chemizen Labs, 2-week hands-on training, 29 Oct &ndash; 11 Nov 2026</span></figcaption>
       </figure>
       <figure class="card cert">
         <button type="button" class="zoom" data-src="assets/cert-nspc.jpg" data-alt="NSPC 2026 Gold certificate" aria-label="Open NSPC 2026 certificate">
           <img src="assets/cert-nspc.jpg" alt="NSPC 2026 Gold certificate" loading="lazy">
         </button>
-        <figcaption><strong>Gold (Parijat), NSPC 2026</strong><br><span class="muted">National Student Paryavaran Competition &middot; Ministry of Education &middot; 14 Sep 2026</span></figcaption>
+        <figcaption><strong>Gold (Parijat), NSPC 2026</strong><br><span class="muted">National Student Paryavaran Competition, Ministry of Education, 14 Sep 2026</span></figcaption>
       </figure>
     </div>
     <ul class="more">

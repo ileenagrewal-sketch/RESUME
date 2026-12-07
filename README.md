@@ -1,40 +1,99 @@
 # Ileena Singh Grewal: online resume
 
-A static, single-page resume website. No build step, no dependencies.
+Somewhere between biological complexity and computational possibilities, I found my curiosity.
 
-## Files
+What if we could understand life not just by observing it, but by decoding it?
 
-| File | What it is |
-| --- | --- |
-| `index.html` | The page content |
-| `styles.css` | Styling (design tokens at the top; light/dark follow the device, with a toggle) |
-| `script.js` | Theme toggle, scroll effects, active nav, certificate viewer |
-| `DESIGN.md` | Colours, type, spacing and component rules |
-| `vercel.json` | Optional Vercel settings (security headers, caching) |
-| `assets/` | Resume PDFs and certificate images |
+I'm Ileena Singh, an undergraduate Biotechnology student with a growing fascination for the computational side of biological sciences. I find myself drawn to the questions hidden inside biological systems — how molecules interact, how proteins fold, how genes evolve, and how seemingly unrelated biological patterns come together to explain life.
 
-## Put it on GitHub
+For me, biotechnology is more than studying living systems. It's about discovering ways to understand, engineer, and eventually improve them.
 
-1. On github.com, click **New repository**. Name it, for example, `resume` (public or private both work with Vercel).
-2. Click **uploading an existing file**, drag in everything from this folder (including the `assets` folder), and click **Commit changes**.
-   Make sure `index.html` sits at the top level of the repository, not inside another folder.
+🔬 What keeps me curious?
 
-## Deploy on Vercel
+My interests lie at the intersection of Biotechnology, Bioinformatics, Computational Biology, and Artificial Intelligence.
 
-1. Sign in at vercel.com with your GitHub account.
-2. Click **Add New → Project**, pick the `resume` repository, and click **Import**.
-3. Leave **Framework Preset** as **Other**. Leave build and output settings empty.
-4. Click **Deploy**. You get a link like `resume-yourname.vercel.app` in about a minute.
+A few areas I particularly enjoy exploring:
 
-Every later commit to GitHub redeploys automatically.
+🧬 Bioinformatics & Genomics — Making sense of biological sequences, evolutionary relationships, and molecular data.
 
-## Custom address
+🧪 Molecular Biology & Protein Science — Understanding the molecular machinery behind biological processes.
 
-In Vercel: **Project → Settings → Domains**. You can rename the free `.vercel.app` address there, or add a domain you own.
+🧠 AI/ML in Biology — Exploring how machine learning can uncover patterns, predict molecular behaviour, and accelerate scientific discovery.
 
-## Editing
+💊 Computational Drug Design — Connecting molecular structures, biological targets, and therapeutic possibilities.
 
-- **Text:** open `index.html` and change the words between the tags. Edit it directly on GitHub with the pencil icon.
-- **Colours:** change the values at the top of `styles.css` under `:root`.
-- **Resume PDF:** replace `assets/Ileena_Singh_Grewal_Resume.pdf` with the new file, keeping the same name.
-- **Phone number:** it is left off the website on purpose, because public pages are scraped by spammers. Add it in the Contact section of `index.html` if you want it shown.
+🌱 Microalgal Biotechnology — Exploring how microorganisms adapt to environmental conditions and produce valuable biomolecules.
+
+⚛️ Nanobiotechnology — Investigating the relationship between nanomaterials, biological systems, and targeted drug delivery.
+
+💻 My Scientific Playground
+
+I enjoy working with biological data just as much as understanding the science behind it.
+
+Tools & Technologies
+
+Bioinformatics: NCBI, BLAST, FASTA, MEGA, BioEdit
+
+Programming: Python, HTML, CSS, JavaScript
+
+Exploring: Machine Learning, Computational Modelling, Molecular Analysis
+
+Other interests: Scientific visualization, interactive interfaces, and building things that make complex science easier to understand.
+
+🧫 Things I've Explored
+
+I believe the best way to learn science is to get involved in it.
+
+Some of my academic and research explorations include:
+
+Sequence analysis and molecular identification.
+
+Phylogenetic analysis and evolutionary relationships.
+
+Protein structure prediction.
+
+Microalgal photoacclimation under different light regimes.
+
+Lipid accumulation and productivity in Chlorella vulgaris.
+
+AI/ML applications in nanocarrier design and targeted drug delivery.
+
+I'm particularly interested in taking biological questions beyond conventional laboratory approaches and exploring what computational methods can reveal.
+
+🚀 Where I'm Heading
+
+I'm working towards becoming someone who can comfortably navigate both biological sciences and computational technologies.
+
+My long-term interests revolve around:
+
+Computational biology and systems biology.
+
+AI-driven molecular discovery.
+
+Protein structure and function prediction.
+
+Computational drug discovery.
+
+Integrating biological datasets to understand complex systems.
+
+I don't want to limit myself to understanding what happens in a biological system. I want to understand why it happens, predict what might happen next, and explore what we can do with that knowledge.
+
+🌌 Beyond the Lab
+
+Science might be my primary playground, but curiosity doesn't really stay within one discipline.
+
+I enjoy experimenting with frontend development, creating visually engaging scientific interfaces, exploring new technologies, and finding creative ways to communicate complex ideas.
+
+I have a particular appreciation for things that combine scientific depth with thoughtful design.
+
+🧬 A little thought I work by:
+
+"Biology gives us the questions. Computation gives us new ways to explore the answers."
+
+I'm here to learn, experiment, collaborate, and build things that make science a little more understandable — and perhaps a little more exciting.
+
+Always curious. Always learning. Always exploring.
+
+📍 India
+🎓 Biotechnology Undergraduate
+🔬 Interested in Bioinformatics & Computational Biology

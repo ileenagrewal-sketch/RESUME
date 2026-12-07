@@ -86,8 +86,7 @@
       if (window.scrollY < 200) { cur = null; links.forEach(function (a) { a.removeAttribute("aria-current"); }); }
     }, { passive: true });
   }
-
-  /* comic panels pop onto the page; SGPA bars fill when seen */
+/* comic panels pop onto the page; SGPA bars fill when seen */
   var popEls = $$(".panel, .cap, .bubble, .burst, .scroll-hint");
   var bars = $$(".bars");
   if ("IntersectionObserver" in window && !reduce) {
@@ -138,8 +137,7 @@
       }
     });
   })();
-
-  /* ======================================================================
+   /* ======================================================================
      THE WORLD
      ====================================================================== */
   function initWorld() {
@@ -226,8 +224,7 @@
       _dir.multiplyScalar(1 / L); _q.setFromUnitVectors(_up, _dir);
       inst.put(i, ax + (bx - ax) * 0.25, ay + (by - ay) * 0.25, az + (bz - az) * 0.25, r, L * 0.5, r, color, _q, 0.05);
     }
-
-    /* ---------- cute faces: the machines look at your cursor ---------- */
+/* ---------- cute faces: the machines look at your cursor ---------- */
     var pointer = { x: 0, y: 0 };
     window.addEventListener("pointermove", function (e) {
       pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
@@ -369,8 +366,7 @@
         }
       };
     }
-
-    /* ======================================================================
+ /* ======================================================================
        STAGE 1: replication
        ====================================================================== */
     function buildReplication(g) {
@@ -432,8 +428,7 @@
         }
       };
     }
-
-    /* ======================================================================
+/* ======================================================================
        STAGE 2: transcription
        ====================================================================== */
     function buildTranscription(g) {
@@ -482,8 +477,7 @@
         }
       };
     }
-
-    /* ======================================================================
+/* ======================================================================
        STAGE 3: translation
        ====================================================================== */
     function buildTranslation(g) {
@@ -569,7 +563,7 @@
         }
       };
     }
-
+   
     /* ======================================================================
        STAGE 4: binary fission, one bacterium becomes a colony
        ====================================================================== */

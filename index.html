@@ -8,17 +8,21 @@
   <meta property="og:title" content="Ileena Singh Grewal | Biotechnology &amp; Bioinformatics">
   <meta property="og:description" content="Bioinformatics, structural biology and molecular parasitology. GenBank, ModelArchive and Elsevier publication.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#4b2a7a">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23f2f4ee' stroke='%234b2a7a' stroke-width='6'/><circle cx='38' cy='42' r='12' fill='%23b8325f'/><circle cx='62' cy='60' r='9' fill='%234b2a7a'/><circle cx='60' cy='34' r='5' fill='%23b8325f' opacity='.6'/></svg>">
+  <meta name="theme-color" content="#1b1147">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23ffd93b' stroke='%23140d24' stroke-width='7'/><circle cx='38' cy='42' r='12' fill='%23ff4f8b' stroke='%23140d24' stroke-width='4'/><circle cx='62' cy='60' r='9' fill='%237b5cff' stroke='%23140d24' stroke-width='4'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
+<!-- The 3D world: every scene (replication, transcription, translation, division) lives here -->
+<canvas id="world" aria-hidden="true"></canvas>
+<div class="halftone" aria-hidden="true"></div>
+
 <header class="nav">
-  <div class="wrap nav-in">
+  <div class="nav-in">
     <a class="brand" href="#top"><svg class="brand-cell" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="9.5" cy="10.5" r="3.4"/></svg>Ileena Singh Grewal</a>
     <nav aria-label="Main">
       <a href="#about">About</a>
@@ -32,159 +36,119 @@
   </div>
 </header>
 
+<!-- Story captions drawn by script.js while the cells act. Decorative. -->
+<div class="hud" aria-hidden="true">
+  <div class="chapter-tag"><b id="hudNum">Prologue</b><span id="hudTitle">Welcome to the microscope</span></div>
+  <div class="sfx" id="hudSfx"></div>
+  <div class="narrator" id="hudNarr"></div>
+</div>
+
 <main id="top">
 
-  <section class="hero">
-    <div class="wrap hero-in">
-      <div class="hero-text">
-        <p class="eyebrow">B.Tech Biotechnology, DUVASU, Mathura</p>
-        <h1>Ileena Singh Grewal</h1>
-        <p class="lead">Biotechnology undergraduate working across bioinformatics, structural biology and molecular parasitology. Looking for an internship in bioinformatics, computational drug design or biotech research.</p>
+  <section class="hero" data-stage="0" data-side="left">
+    <div class="chap-in">
+      <div class="cover">
+        <p class="issue">Issue No. 1: a comic about the smallest machines alive</p>
+        <p class="cover-title">The Secret Life of Cells</p>
+        <div class="cap by">
+          <span class="by-l">Resume of</span>
+          <h1>Ileena Singh Grewal</h1>
+          <p>B.Tech Biotechnology, DUVASU, Mathura</p>
+        </div>
+        <div class="bubble lead">Biotechnology undergraduate working across bioinformatics, structural biology and molecular parasitology. Looking for an internship in bioinformatics, computational drug design or biotech research.</div>
         <div class="cta">
           <a class="btn primary" href="assets/Ileena_Singh_Grewal_Resume.pdf" target="_blank" rel="noopener">View resume (PDF)</a>
           <a class="btn" href="#contact">Get in touch</a>
         </div>
       </div>
-
-      <!-- Signature: a culture plate under the microscope. Decorative only. -->
-      <figure class="plate" aria-hidden="true">
-        <svg viewBox="0 0 400 400">
-          <defs>
-            <radialGradient id="agar" cx="45%" cy="40%" r="65%">
-              <stop offset="0" class="agar-hi"/>
-              <stop offset="1" class="agar-lo"/>
-            </radialGradient>
-            <clipPath id="dish"><circle cx="200" cy="200" r="176"/></clipPath>
-          </defs>
-          <circle class="rim-outer" cx="200" cy="200" r="194"/>
-          <circle class="rim" cx="200" cy="200" r="182"/>
-          <circle cx="200" cy="200" r="176" fill="url(#agar)"/>
-          <g clip-path="url(#dish)">
-            <!-- streak lines -->
-            <path class="streak" d="M60 150 C120 110 180 120 240 95 S330 70 350 90"/>
-            <path class="streak" d="M70 250 C130 230 190 250 250 225 S320 200 345 215"/>
-            <!-- colonies along the streaks -->
-            <g class="colonies">
-              <circle cx="96" cy="132" r="9"/><circle cx="128" cy="118" r="6"/><circle cx="160" cy="116" r="11"/>
-              <circle cx="205" cy="108" r="7"/><circle cx="238" cy="96" r="13"/><circle cx="282" cy="82" r="8"/>
-              <circle cx="318" cy="78" r="5"/><circle cx="104" cy="244" r="7"/><circle cx="150" cy="238" r="12"/>
-              <circle cx="196" cy="246" r="6"/><circle cx="232" cy="232" r="9"/><circle cx="284" cy="212" r="7"/>
-            </g>
-            <!-- drifting cells -->
-            <g class="drift d1">
-              <rect class="bacillus" x="-16" y="-6" width="32" height="12" rx="6" transform="translate(120 320) rotate(-24)"/>
-              <rect class="bacillus" x="-14" y="-5" width="28" height="10" rx="5" transform="translate(152 336) rotate(12)"/>
-            </g>
-            <g class="drift d2">
-              <!-- dividing cell -->
-              <g transform="translate(300 300)">
-                <path class="membrane" d="M-30 0 C-30 -22 -4 -24 0 -10 C4 -24 30 -22 30 0 C30 22 4 24 0 10 C-4 24 -30 22 -30 0Z"/>
-                <circle class="nucleus" cx="-14" cy="0" r="7"/>
-                <circle class="nucleus" cx="14" cy="0" r="7"/>
-              </g>
-            </g>
-            <g class="drift d3">
-              <!-- diatom -->
-              <g transform="translate(280 150) rotate(-30)">
-                <ellipse class="diatom" rx="38" ry="12"/>
-                <path class="diatom-striae" d="M-28 -8v16M-18 -11v22M-8 -12v24M2 -12v24M12 -11v22M22 -9v18"/>
-              </g>
-            </g>
-            <g class="drift d1">
-              <!-- cocci chain -->
-              <g class="cocci" transform="translate(70 190)">
-                <circle cx="0" cy="0" r="5"/><circle cx="10" cy="3" r="5"/><circle cx="20" cy="4" r="5"/><circle cx="30" cy="2" r="5"/>
-              </g>
-            </g>
-          </g>
-          <!-- graticule tick marks, like an eyepiece reticle -->
-          <g class="reticle">
-            <path d="M200 30v14M200 356v14M30 200h14M356 200h14"/>
-          </g>
-        </svg>
-        <figcaption>Streak plate, as seen through the eyepiece</figcaption>
-      </figure>
-
-      <ul class="stats" aria-label="Highlights">
-        <li><strong>1</strong><span>GenBank submission</span></li>
-        <li><strong>3</strong><span>ModelArchive protein models</span></li>
-        <li><strong>1</strong><span>Elsevier book chapter</span></li>
-        <li><strong>7.96</strong><span>CGPA after 4 semesters</span></li>
+      <ul class="bursts" aria-label="Highlights">
+        <li class="burst"><strong>1</strong><span>GenBank submission</span></li>
+        <li class="burst b2"><strong>3</strong><span>ModelArchive protein models</span></li>
+        <li class="burst b3"><strong>1</strong><span>Elsevier book chapter</span></li>
+        <li class="burst b4"><strong>7.96</strong><span>CGPA after 4 semesters</span></li>
       </ul>
+      <p class="scroll-hint">Scroll to follow the cell</p>
     </div>
   </section>
 
-  <section id="about" class="wrap">
-    <h2>About</h2>
-    <p>I am a Biotechnology student at DUVASU, Mathura, working in the university's bioinformatics research lab under Dr. Nitin Wahi. My work covers sequence analysis, protein structure modelling and docking, and I have submitted sequence data and structural models to public databases. I also build small web tools, including a UGC API score calculator.</p>
+  <section id="about" class="chap side-right" data-stage="1" data-side="right">
+    <div class="col">
+      <div class="cap">Chapter 1: Replication. Every living story starts with a copy.</div>
+      <article class="panel" style="--rot:-1deg">
+        <h2>About</h2>
+        <p>I am a Biotechnology student at DUVASU, Mathura, working in the university's bioinformatics research lab under Dr. Nitin Wahi. My work covers sequence analysis, protein structure modelling and docking, and I have submitted sequence data and structural models to public databases. I also build small web tools, including a UGC API score calculator.</p>
+      </article>
+    </div>
   </section>
 
-  <section id="education" class="wrap">
-    <h2>Education</h2>
-    <article class="card">
-      <div class="card-head">
-        <div>
-          <h3>B.Tech, Biotechnology</h3>
-          <p class="muted">Deen Dayal Upadhyaya Pashu Chikitsa Vigyan Vishwavidyalaya avam Go Anusandhan Sansthan (DUVASU), Mathura</p>
+  <section id="education" class="chap side-left" data-stage="1" data-side="left">
+    <div class="col">
+      <article class="panel" style="--rot:1deg">
+        <h2>Education</h2>
+        <div class="card-head">
+          <div>
+            <h3>B.Tech, Biotechnology</h3>
+            <p class="muted">Deen Dayal Upadhyaya Pashu Chikitsa Vigyan Vishwavidyalaya avam Go Anusandhan Sansthan (DUVASU), Mathura</p>
+          </div>
+          <span class="tag">2023 &ndash; present</span>
         </div>
-        <span class="tag">2023 &ndash; present</span>
-      </div>
-      <p><strong>CGPA 7.96</strong> across four semesters</p>
-      <div class="bars" role="img" aria-label="SGPA by semester: 8.202, 7.539, 7.934, 8.184">
-        <div class="bar"><span>Sem 1</span><i style="--v:8.202"></i><b>8.202</b></div>
-        <div class="bar"><span>Sem 2</span><i style="--v:7.539"></i><b>7.539</b></div>
-        <div class="bar"><span>Sem 3</span><i style="--v:7.934"></i><b>7.934</b></div>
-        <div class="bar"><span>Sem 4</span><i style="--v:8.184"></i><b>8.184</b></div>
-      </div>
-      <p class="muted small">Class XII (2023): 76% &nbsp;&middot;&nbsp; Class X (2021): 87.67%</p>
-    </article>
-  </section>
-
-  <section id="research" class="wrap">
-    <h2>Research experience</h2>
-    <article class="card">
-      <div class="card-head">
-        <div>
-          <h3>UG Research Scholar</h3>
-          <p class="muted">Bioinformatics Research Lab, DUVASU, Mathura, under Dr. Nitin Wahi</p>
+        <p><strong>CGPA 7.96</strong> across four semesters</p>
+        <div class="bars" role="img" aria-label="SGPA by semester: 8.202, 7.539, 7.934, 8.184">
+          <div class="bar"><span>Sem 1</span><i style="--v:8.202"></i><b>8.202</b></div>
+          <div class="bar"><span>Sem 2</span><i style="--v:7.539"></i><b>7.539</b></div>
+          <div class="bar"><span>Sem 3</span><i style="--v:7.934"></i><b>7.934</b></div>
+          <div class="bar"><span>Sem 4</span><i style="--v:8.184"></i><b>8.184</b></div>
         </div>
-      </div>
-      <ul>
-        <li>Sequence analysis (alignment, BLAST, phylogenetics) and molecular parasitology work, leading to a GenBank submission for <em>Taenia solium</em>.</li>
-        <li>Built, validated and deposited protein structure models, including protein-protein docking and Ramachandran analysis.</li>
-        <li>Contributed to manuscript preparation for a co-authored Elsevier book chapter.</li>
-      </ul>
-    </article>
+        <p class="muted small">Class XII (2023): 76% &nbsp;&middot;&nbsp; Class X (2021): 87.67%</p>
+      </article>
+    </div>
   </section>
 
-  <section id="outputs" class="wrap">
-    <h2>Research outputs</h2>
-    <div class="grid">
-      <article class="card specimen">
+  <section id="research" class="chap side-right" data-stage="2" data-side="right">
+    <div class="col">
+      <div class="cap">Chapter 2: Transcription. To use a gene, the cell first writes an RNA copy of it.</div>
+      <article class="panel" style="--rot:-1deg">
+        <h2>Research experience</h2>
+        <h3>UG Research Scholar</h3>
+        <p class="muted">Bioinformatics Research Lab, DUVASU, Mathura, under Dr. Nitin Wahi</p>
+        <ul>
+          <li>Sequence analysis (alignment, BLAST, phylogenetics) and molecular parasitology work, leading to a GenBank submission for <em>Taenia solium</em>.</li>
+          <li>Built, validated and deposited protein structure models, including protein-protein docking and Ramachandran analysis.</li>
+          <li>Contributed to manuscript preparation for a co-authored Elsevier book chapter.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="outputs" class="chap side-left" data-stage="3" data-side="left">
+    <div class="col">
+      <div class="cap">Chapter 3: Translation. The message is read, and a protein is built.</div>
+      <article class="panel specimen" style="--rot:1deg">
+        <h2>Research outputs</h2>
         <span class="tag">GenBank</span>
         <h3><em>Taenia solium</em> isolate BRI-SN-25-355</h3>
         <p class="muted">Large subunit ribosomal RNA gene, partial sequence (267 bp, mitochondrial). Sanger sequencing.</p>
         <a class="link" href="https://www.ncbi.nlm.nih.gov/nuccore/QB046936.1" target="_blank" rel="noopener">QB046936.1 on NCBI</a>
       </article>
-      <article class="card specimen">
+      <article class="panel specimen" style="--rot:-.6deg">
         <span class="tag">ModelArchive</span>
         <h3>Pyruvate dehydrogenase complex (PDC)</h3>
         <p class="muted">Simulated complex built by protein-protein docking of E1, E2 and E3 subunits.</p>
         <a class="link" href="https://doi.org/10.5452/mapc1o6" target="_blank" rel="noopener">DOI 10.5452/mapc1o6</a>
       </article>
-      <article class="card specimen">
+      <article class="panel specimen" style="--rot:.8deg">
         <span class="tag">ModelArchive</span>
         <h3>PDC E2 subunit</h3>
         <p class="muted">Homology model of dihydrolipoyl transacetylase.</p>
         <a class="link" href="https://doi.org/10.5452/ma-3wzbo" target="_blank" rel="noopener">DOI 10.5452/ma-3wzbo</a>
       </article>
-      <article class="card specimen">
+      <article class="panel specimen" style="--rot:-.8deg">
         <span class="tag">ModelArchive</span>
         <h3>PDC E1 subunit</h3>
         <p class="muted">Homology model of pyruvate dehydrogenase.</p>
         <a class="link" href="https://doi.org/10.5452/ma-kfz2y" target="_blank" rel="noopener">DOI 10.5452/ma-kfz2y</a>
       </article>
-      <article class="card specimen wide">
+      <article class="panel specimen pub" style="--rot:.6deg">
         <span class="tag pub">Publication, Scopus-indexed</span>
         <h3>Biosafety concerns and ethical aspects of synthetic biology</h3>
         <p class="muted">Kumar K., Abed M.F., Ahmad A., Hussein H.Y., Raj U., Ileena, Wahi N. (2026). Chapter 25 in <em>Biofabrication and Synthetic Biology in Medicinal Plants</em>, Elsevier.</p>
@@ -193,80 +157,79 @@
     </div>
   </section>
 
-  <section id="projects" class="wrap">
-    <h2>Project</h2>
-    <article class="card">
-      <div class="card-head">
-        <div>
-          <h3>UGC API Score Calculator</h3>
-          <p class="muted">Frontend design and development (HTML, CSS, JavaScript). Deployed web tool.</p>
-        </div>
+  <section id="projects" class="chap side-right" data-stage="4" data-side="right">
+    <div class="col">
+      <div class="cap">Chapter 4: Division. One cell becomes two, then four, then a whole colony.</div>
+      <article class="panel" style="--rot:-1deg">
+        <h2>Project</h2>
+        <h3>UGC API Score Calculator</h3>
+        <p class="muted">Frontend design and development (HTML, CSS, JavaScript). Deployed web tool.</p>
         <a class="btn small" href="https://www.ugcapi.com" target="_blank" rel="noopener">Visit ugcapi.com</a>
-      </div>
-    </article>
+      </article>
+    </div>
   </section>
 
-  <section id="skills" class="wrap">
-    <h2>Skills</h2>
-    <div class="grid">
-      <article class="card">
+  <section id="skills" class="chap side-left" data-stage="4" data-side="left">
+    <div class="col">
+      <article class="panel" style="--rot:1deg">
+        <h2>Skills</h2>
         <h3>Bioinformatics</h3>
         <p class="chips"><span>Sequence alignment</span><span>BLAST</span><span>Phylogenetics</span><span>Protein structure analysis</span></p>
-      </article>
-      <article class="card">
         <h3>Structural biology</h3>
         <p class="chips"><span>Model building</span><span>Docking</span><span>Ramachandran analysis</span><span>ModelArchive deposition</span></p>
-      </article>
-      <article class="card">
         <h3>Computational drug discovery</h3>
         <p class="chips"><span>Network pharmacology</span><span>Computer-aided drug design</span></p>
-      </article>
-      <article class="card">
         <h3>Lab and other</h3>
         <p class="chips"><span>Molecular biology</span><span>Parasitology</span><span>Scientific writing</span><span>HTML / CSS / JavaScript</span></p>
       </article>
     </div>
   </section>
 
-  <section id="certificates" class="wrap">
-    <h2>Training and achievements</h2>
-    <div class="grid certs">
-      <figure class="card cert">
-        <button type="button" class="zoom" data-src="assets/cert-chemizen.jpg" data-alt="Chemizen Labs certificate of completion" aria-label="Open Chemizen Labs certificate">
-          <img src="assets/cert-chemizen.jpg" alt="Chemizen Labs certificate of completion" loading="lazy">
-        </button>
-        <figcaption><strong>Network Pharmacology and Computer-Aided Drug Design</strong><br><span class="muted">Chemizen Labs, 2-week hands-on training, 29 Oct &ndash; 11 Nov 2026</span></figcaption>
-      </figure>
-      <figure class="card cert">
-        <button type="button" class="zoom" data-src="assets/cert-nspc.jpg" data-alt="NSPC 2026 Gold certificate" aria-label="Open NSPC 2026 certificate">
-          <img src="assets/cert-nspc.jpg" alt="NSPC 2026 Gold certificate" loading="lazy">
-        </button>
-        <figcaption><strong>Gold (Parijat), NSPC 2026</strong><br><span class="muted">National Student Paryavaran Competition, Ministry of Education, 14 Sep 2026</span></figcaption>
-      </figure>
+  <section id="certificates" class="chap side-right" data-stage="4" data-side="right">
+    <div class="col">
+      <article class="panel" style="--rot:-1deg">
+        <h2>Training and achievements</h2>
+        <figure class="cert">
+          <button type="button" class="zoom" data-src="assets/cert-chemizen.jpg" data-alt="Chemizen Labs certificate of completion" aria-label="Open Chemizen Labs certificate">
+            <img src="assets/cert-chemizen.jpg" alt="Chemizen Labs certificate of completion" loading="lazy">
+          </button>
+          <figcaption><strong>Network Pharmacology and Computer-Aided Drug Design</strong><br><span class="muted">Chemizen Labs, 2-week hands-on training, 29 Oct &ndash; 11 Nov 2026</span></figcaption>
+        </figure>
+        <figure class="cert">
+          <button type="button" class="zoom" data-src="assets/cert-nspc.jpg" data-alt="NSPC 2026 Gold certificate" aria-label="Open NSPC 2026 certificate">
+            <img src="assets/cert-nspc.jpg" alt="NSPC 2026 Gold certificate" loading="lazy">
+          </button>
+          <figcaption><strong>Gold (Parijat), NSPC 2026</strong><br><span class="muted">National Student Paryavaran Competition, Ministry of Education, 14 Sep 2026</span></figcaption>
+        </figure>
+        <ul class="more">
+          <li><strong>2nd Rank</strong>, Bharat Boudh IKS National Examination 2026, Braj District</li>
+          <li>Innovative Bharat 3.0, Government of India</li>
+          <li>Introduction to Software Engineering Job Simulation, Forage</li>
+          <li>Introduction to Food and Health, Stanford University</li>
+          <li>Mastering AI: From Machine Learning to Perfect Prompting, ai LaMo</li>
+        </ul>
+      </article>
     </div>
-    <ul class="more">
-      <li><strong>2nd Rank</strong>, Bharat Boudh IKS National Examination 2026, Braj District</li>
-      <li>Innovative Bharat 3.0, Government of India</li>
-      <li>Introduction to Software Engineering Job Simulation, Forage</li>
-      <li>Introduction to Food and Health, Stanford University</li>
-      <li>Mastering AI: From Machine Learning to Perfect Prompting, ai LaMo</li>
-    </ul>
   </section>
 
-  <section id="contact" class="wrap contact">
-    <h2>Contact</h2>
-    <p>Open to internships in bioinformatics, computational drug design and biotech research.</p>
-    <div class="cta">
-      <a class="btn primary" href="mailto:ileena.grewal@gmail.com">ileena.grewal@gmail.com</a>
-      <a class="btn" href="https://orcid.org/0009-0006-9349-9841" target="_blank" rel="noopener">ORCID</a>
-      <a class="btn" href="assets/Ileena_Singh_Grewal_Resume_with_Documents.pdf" target="_blank" rel="noopener">Resume with supporting documents</a>
+  <section id="contact" class="chap side-left contact" data-stage="4" data-side="left">
+    <div class="col">
+      <div class="bubble say">Open to internships in bioinformatics, computational drug design and biotech research.</div>
+      <article class="panel" style="--rot:1deg">
+        <h2>Contact</h2>
+        <div class="cta">
+          <a class="btn primary" href="mailto:ileena.grewal@gmail.com">ileena.grewal@gmail.com</a>
+          <a class="btn" href="https://orcid.org/0009-0006-9349-9841" target="_blank" rel="noopener">ORCID</a>
+          <a class="btn" href="assets/Ileena_Singh_Grewal_Resume_with_Documents.pdf" target="_blank" rel="noopener">Resume with supporting documents</a>
+        </div>
+      </article>
     </div>
   </section>
 
 </main>
 
-<footer class="wrap foot">
-  <p>&copy; <span id="yr">2026</span> Ileena Singh Grewal</p>
+<footer class="foot">
+  <p>&copy; <span id="yr">2026</span> Ileena Singh Grewal. The End (of this issue).</p>
 </footer>
 
 <div class="lightbox" id="lightbox" hidden>
@@ -274,8 +237,7 @@
   <img alt="">
 </div>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"}}</script>
-<script src="script.js"></script>
-<script type="module" src="microbes.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script defer src="script.js"></script>
 </body>
 </html>
